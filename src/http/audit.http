@@ -1,0 +1,30 @@
+### audit.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### ================== AUDITS - RUTAS PÚBLICAS ==================
+
+### Obtener todos los audits
+GET {{baseUrl}}/api/audits
+
+### Crear un audit
+POST {{baseUrl}}/api/audits
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "table": "clients",
+  "record_id": 12,
+  "action": "INSERT",
+  "detail": "Registro creado"
+}
+
+### Obtener audit por ID
+GET {{baseUrl}}/api/audits/1
+
+### Eliminar audit físicamente
+DELETE {{baseUrl}}/api/audits/1
+
+### Obtener usuarios activos (dropdown)
+GET {{baseUrl}}/api/audits/users/active

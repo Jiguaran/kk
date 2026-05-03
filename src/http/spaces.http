@@ -1,0 +1,36 @@
+### spaces.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los spaces
+GET {{baseUrl}}/api/spaces
+
+### Crear space
+POST {{baseUrl}}/api/spaces
+Content-Type: application/json
+
+{
+  "name": "A1",
+  "is_active": "ACTIVE"
+}
+
+### Obtener space por ID
+GET {{baseUrl}}/api/spaces/1
+
+### Actualizar space
+PATCH {{baseUrl}}/api/spaces/1
+Content-Type: application/json
+
+{
+  "is_active": "INACTIVE"
+}
+
+### Eliminar space físicamente
+DELETE {{baseUrl}}/api/spaces/1
+
+### Eliminar space lógicamente
+DELETE {{baseUrl}}/api/spaces/1/logic
+
+### Obtener spaces disponibles
+GET {{baseUrl}}/api/spaces/available

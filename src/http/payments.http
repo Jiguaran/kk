@@ -1,0 +1,36 @@
+### payments.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los payments
+GET {{baseUrl}}/api/payments
+
+### Crear payment
+POST {{baseUrl}}/api/payments
+Content-Type: application/json
+
+{
+  "ticket_id": 1,
+  "amount": 10.5,
+  "method": "CASH",
+  "user_id": 1
+}
+
+### Obtener payment por ID
+GET {{baseUrl}}/api/payments/1
+
+### Eliminar payment físicamente
+DELETE {{baseUrl}}/api/payments/1
+
+### Eliminar payment lógicamente
+DELETE {{baseUrl}}/api/payments/1/logic
+
+### Obtener tickets (dropdown)
+GET {{baseUrl}}/api/payments/tickets
+
+### Obtener subscriptions (dropdown)
+GET {{baseUrl}}/api/payments/subscriptions
+
+### Obtener usuarios activos
+GET {{baseUrl}}/api/payments/users/active

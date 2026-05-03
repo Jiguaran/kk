@@ -1,0 +1,38 @@
+### shifts.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los shifts
+GET {{baseUrl}}/api/shifts
+
+### Crear shift
+POST {{baseUrl}}/api/shifts
+Content-Type: application/json
+
+{
+  "name": "Morning",
+  "start_time": "08:00",
+  "end_time": "16:00",
+  "is_active": "ACTIVE"
+}
+
+### Obtener shift por ID
+GET {{baseUrl}}/api/shifts/1
+
+### Actualizar shift
+PATCH {{baseUrl}}/api/shifts/1
+Content-Type: application/json
+
+{
+  "name": "Morning Updated"
+}
+
+### Eliminar shift físicamente
+DELETE {{baseUrl}}/api/shifts/1
+
+### Eliminar shift lógicamente
+DELETE {{baseUrl}}/api/shifts/1/logic
+
+### Obtener usuarios activos
+GET {{baseUrl}}/api/shifts/users/active

@@ -1,0 +1,43 @@
+### tickets.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los tickets
+GET {{baseUrl}}/api/tickets
+
+### Crear ticket
+POST {{baseUrl}}/api/tickets
+Content-Type: application/json
+
+{
+  "client_id": 1,
+  "vehicle_id": 2,
+  "tariff_id": 1,
+  "space_id": 3,
+  "shift_id": 1
+}
+
+### Obtener ticket por ID
+GET {{baseUrl}}/api/tickets/1
+
+### Actualizar ticket
+PATCH {{baseUrl}}/api/tickets/1
+Content-Type: application/json
+
+{
+  "space_id": 4
+}
+
+### Eliminar ticket físicamente
+DELETE {{baseUrl}}/api/tickets/1
+
+### Eliminar ticket lógicamente
+DELETE {{baseUrl}}/api/tickets/1/logic
+
+### Dropdowns
+GET {{baseUrl}}/api/tickets/clients/active
+GET {{baseUrl}}/api/tickets/vehicles/active
+GET {{baseUrl}}/api/tickets/tariffs/active
+GET {{baseUrl}}/api/tickets/shifts
+GET {{baseUrl}}/api/tickets/spaces/available

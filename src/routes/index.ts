@@ -10,6 +10,7 @@ import { PaymentRoutes } from "./Payment.routes";
 import { MovementRoutes } from "./Movements.routes";
 import { AuditRoutes } from "./Audit.routes";
 import { TicketRoutes } from "./Ticket.routes";
+import { AuthRoutes } from "./authorization/auth"; // Add this import
 
 import { UserRoutes } from "./authorization/user";
 import { RoleRoutes } from "./authorization/role";
@@ -29,6 +30,8 @@ export class Routes {
   public movementRoutes: MovementRoutes = new MovementRoutes();
   public auditRoutes: AuditRoutes = new AuditRoutes();
   public ticketRoutes: TicketRoutes = new TicketRoutes();
+
+  public authRoutes: AuthRoutes = new AuthRoutes(); // Add this line
 
   public userRoutes: UserRoutes = new UserRoutes();
   public roleRoutes: RoleRoutes = new RoleRoutes();

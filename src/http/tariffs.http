@@ -1,0 +1,34 @@
+### tariffs.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todas las tarifas
+GET {{baseUrl}}/api/tariffs
+
+### Crear tarifa
+POST {{baseUrl}}/api/tariffs
+Content-Type: application/json
+
+{
+  "name": "Standard",
+  "price": 5.0,
+  "is_active": "ACTIVE"
+}
+
+### Obtener tarifa por ID
+GET {{baseUrl}}/api/tariffs/1
+
+### Actualizar tarifa
+PATCH {{baseUrl}}/api/tariffs/1
+Content-Type: application/json
+
+{
+  "price": 6.0
+}
+
+### Eliminar tarifa físicamente
+DELETE {{baseUrl}}/api/tariffs/1
+
+### Eliminar tarifa lógicamente
+DELETE {{baseUrl}}/api/tariffs/1/logic

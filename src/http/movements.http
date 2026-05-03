@@ -1,0 +1,40 @@
+### movements.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los movimientos
+GET {{baseUrl}}/api/movements
+
+### Crear movimiento
+POST {{baseUrl}}/api/movements
+Content-Type: application/json
+
+{
+  "ticket_id": 1,
+  "entry_time": "2026-05-03T08:00:00Z",
+  "user_id": 1
+}
+
+### Obtener movimiento por ID
+GET {{baseUrl}}/api/movements/1
+
+### Actualizar movimiento
+PATCH {{baseUrl}}/api/movements/1
+Content-Type: application/json
+
+{
+  "exit_time": "2026-05-03T10:00:00Z"
+}
+
+### Eliminar movimiento físicamente
+DELETE {{baseUrl}}/api/movements/1
+
+### Eliminar movimiento lógicamente
+DELETE {{baseUrl}}/api/movements/1/logic
+
+### Obtener tickets disponibles
+GET {{baseUrl}}/api/movements/tickets
+
+### Obtener usuarios activos
+GET {{baseUrl}}/api/movements/users/active

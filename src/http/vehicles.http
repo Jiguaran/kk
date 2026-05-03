@@ -1,0 +1,37 @@
+### vehicles.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los vehicles
+GET {{baseUrl}}/api/vehicles
+
+### Crear vehicle
+POST {{baseUrl}}/api/vehicles
+Content-Type: application/json
+
+{
+  "plate": "ABC-123",
+  "model": "Toyota",
+  "client_id": 1
+}
+
+### Obtener vehicle por ID
+GET {{baseUrl}}/api/vehicles/1
+
+### Actualizar vehicle
+PATCH {{baseUrl}}/api/vehicles/1
+Content-Type: application/json
+
+{
+  "model": "Toyota Updated"
+}
+
+### Eliminar vehicle físicamente
+DELETE {{baseUrl}}/api/vehicles/1
+
+### Eliminar vehicle lógicamente
+DELETE {{baseUrl}}/api/vehicles/1/logic
+
+### Dropdowns
+GET {{baseUrl}}/api/vehicles/clients/active

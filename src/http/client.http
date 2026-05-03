@@ -1,0 +1,34 @@
+### client.http
+
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### Obtener todos los clientes
+GET {{baseUrl}}/api/clients
+
+### Crear cliente
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "Juan Perez",
+  "email": "juan.perez@example.com",
+  "phone": "123456789"
+}
+
+### Obtener cliente por ID
+GET {{baseUrl}}/api/clients/1
+
+### Actualizar cliente
+PATCH {{baseUrl}}/api/clients/1
+Content-Type: application/json
+
+{
+  "phone": "987654321"
+}
+
+### Eliminar cliente físicamente
+DELETE {{baseUrl}}/api/clients/1
+
+### Eliminar cliente lógicamente
+DELETE {{baseUrl}}/api/clients/1/logic
